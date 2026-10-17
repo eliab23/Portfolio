@@ -9,11 +9,9 @@ import {
   Send,
   Copy,
   Check,
-  Sparkles,
   ExternalLink,
-  MessageSquare
 } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { FaGithub, FaTelegram, FaInstagram, FaXTwitter, FaLinkedin } from "react-icons/fa6";
 
 export default function Contact() {
   const { personal } = portfolioData;
@@ -34,9 +32,8 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Format mailto link as reliable fallback
     const mailtoUrl = `mailto:${personal.email}?subject=${encodeURIComponent(
-      formData.subject || "Portfolio Contact: " + formData.name
+      formData.subject || `Portfolio Inquiry from ${formData.name}`
     )}&body=${encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
     )}`;
@@ -46,58 +43,53 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-28 relative">
-      {/* Background ambient lighting */}
-      <div className="absolute bottom-10 right-1/4 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="contact" className="py-16 sm:py-20 md:py-24 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-mono text-cyan-400 uppercase tracking-wider">
-            <MessageSquare className="w-3.5 h-3.5" />
-            <span>Let's Connect</span>
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-2.5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono text-blue-400 uppercase tracking-wider">
+            <span>Contact</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
             Get in Touch
           </h2>
-          <p className="text-gray-400 text-base sm:text-lg">
-            Have a project in mind, an open role, or want to discuss full-stack & mobile development? Let's talk!
+          <p className="text-slate-400 text-sm sm:text-base">
+            Interested in collaboration, internship opportunities, or full-stack software development? Reach out directly.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          {/* Left Column: Direct Info & Quick Cards (5 cols) */}
-          <div className="lg:col-span-5 space-y-6">
+          {/* Left Column: Direct Info (5 cols) */}
+          <div className="lg:col-span-5 space-y-4 sm:space-y-5">
             
-            {/* Primary Email Card with Quick Copy */}
-            <div className="p-6 rounded-3xl bg-zinc-900/60 border border-white/10 backdrop-blur-xl shadow-xl space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
-                    <Mail className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-medium text-gray-400 font-mono">Direct Email</h3>
-                    <p className="text-base font-semibold text-white break-all">{personal.email}</p>
-                  </div>
+            {/* Email Card */}
+            <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 backdrop-blur-xl shadow-xl space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-xs font-mono text-slate-400">Direct Email</h3>
+                  <p className="text-sm sm:text-base font-semibold text-white break-all">{personal.email}</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 pt-1">
                 <button
+                  type="button"
                   onClick={handleCopyEmail}
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-200 transition-all"
+                  className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-slate-200 transition-all"
                 >
                   {copiedEmail ? (
                     <>
-                      <Check className="w-4 h-4 text-emerald-400" />
-                      <span className="text-emerald-400">Email Copied!</span>
+                      <Check className="w-4 h-4 text-blue-400" />
+                      <span className="text-blue-400">Email Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-4 h-4 text-gray-400" />
+                      <Copy className="w-4 h-4 text-slate-400" />
                       <span>Copy Address</span>
                     </>
                   )}
@@ -105,97 +97,191 @@ export default function Contact() {
 
                 <a
                   href={`mailto:${personal.email}`}
-                  className="px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-black text-xs font-semibold shadow-md shadow-cyan-500/20 transition-all"
+                  className="px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition-all"
                 >
-                  Send Mail
+                  Send Email
                 </a>
               </div>
             </div>
 
-            {/* Phone & Location Cards */}
+            {/* Phone & Location */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Phone */}
-              <div className="p-5 rounded-2xl bg-zinc-900/40 border border-white/5 space-y-2">
-                <div className="flex items-center gap-2 text-cyan-400">
+              <div className="p-5 rounded-xl bg-slate-900/40 border border-slate-800 space-y-1.5">
+                <div className="flex items-center gap-2 text-blue-400">
                   <Phone className="w-4 h-4" />
-                  <span className="text-xs font-mono uppercase text-gray-400">Phone</span>
+                  <span className="text-xs font-mono uppercase text-slate-400">Phone</span>
                 </div>
                 <a
                   href={`tel:${personal.phone}`}
-                  className="block text-sm font-semibold text-white hover:text-cyan-300 transition-colors font-mono"
+                  className="block text-sm font-semibold text-white hover:text-blue-400 transition-colors font-mono"
                 >
                   {personal.internationalPhone}
                 </a>
-                <span className="text-[11px] text-gray-500 font-mono block">Direct & WhatsApp</span>
+                <span className="text-[11px] text-slate-500 font-mono block">Direct & WhatsApp</span>
               </div>
 
               {/* Location */}
-              <div className="p-5 rounded-2xl bg-zinc-900/40 border border-white/5 space-y-2">
-                <div className="flex items-center gap-2 text-cyan-400">
+              <div className="p-5 rounded-xl bg-slate-900/40 border border-slate-800 space-y-1.5">
+                <div className="flex items-center gap-2 text-blue-400">
                   <MapPin className="w-4 h-4" />
-                  <span className="text-xs font-mono uppercase text-gray-400">Location</span>
+                  <span className="text-xs font-mono uppercase text-slate-400">Location</span>
                 </div>
                 <p className="text-sm font-semibold text-white">{personal.location}</p>
-                <span className="text-[11px] text-gray-500 font-mono block">{personal.timezone}</span>
+                <span className="text-[11px] text-slate-500 font-mono block">{personal.timezone}</span>
               </div>
             </div>
 
-            {/* GitHub Card */}
-            <a
-              href={personal.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-5 rounded-2xl bg-zinc-900/40 border border-white/5 hover:border-cyan-500/30 flex items-center justify-between group transition-all"
-            >
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-white/5 group-hover:scale-105 transition-transform">
-                  <FaGithub className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-white group-hover:text-cyan-300 transition-colors">
-                    GitHub Profile
-                  </h4>
-                  <p className="text-xs text-gray-400 font-mono">github.com/eliab23</p>
-                </div>
+            {/* Social & Messaging Channels */}
+            <div className="space-y-3 pt-1">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono uppercase text-slate-400">
+                  Online & Direct Channels
+                </span>
+                <span className="text-[11px] font-mono text-blue-400">
+                  Direct message & connect
+                </span>
               </div>
-              <ExternalLink className="w-4 h-4 text-gray-500 group-hover:text-white transition-colors" />
-            </a>
 
-            {/* Collaboration Callout */}
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-cyan-950/30 to-zinc-900 border border-cyan-500/20 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-semibold text-cyan-400 font-mono">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Open for Collaboration</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {/* LinkedIn Card */}
+                <a
+                  href={personal.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 hover:border-blue-500/40 hover:bg-slate-900/70 flex items-center justify-between group transition-all"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 group-hover:scale-110 transition-transform flex-shrink-0">
+                      <FaLinkedin className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <h4 className="text-sm font-semibold text-white group-hover:text-blue-400 transition-colors">
+                          LinkedIn
+                        </h4>
+                        <span className="w-1.5 h-1.5 rounded-full bg-blue-400" title="Connect" />
+                      </div>
+                      <p className="text-xs text-slate-400 font-mono truncate">{personal.linkedinHandle}</p>
+                    </div>
+                  </div>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover:text-white transition-colors flex-shrink-0 ml-2" />
+                </a>
+
+                {/* Telegram Card */}
+                <a
+                  href={personal.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 hover:border-blue-500/40 hover:bg-slate-900/70 flex items-center justify-between group transition-all"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 group-hover:scale-110 transition-transform flex-shrink-0">
+                      <FaTelegram className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <h4 className="text-sm font-semibold text-white group-hover:text-blue-400 transition-colors">
+                          Telegram
+                        </h4>
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" title="Active" />
+                      </div>
+                      <p className="text-xs text-slate-400 font-mono truncate">{personal.telegramHandle}</p>
+                    </div>
+                  </div>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover:text-white transition-colors flex-shrink-0 ml-2" />
+                </a>
+
+                {/* GitHub Card */}
+                <a
+                  href={personal.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 hover:border-blue-500/40 hover:bg-slate-900/70 flex items-center justify-between group transition-all"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="p-2.5 rounded-lg bg-slate-800 text-white group-hover:scale-110 transition-transform flex-shrink-0">
+                      <FaGithub className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="text-sm font-semibold text-white group-hover:text-blue-400 transition-colors">
+                        GitHub
+                      </h4>
+                      <p className="text-xs text-slate-400 font-mono truncate">github.com/{personal.handle}</p>
+                    </div>
+                  </div>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover:text-white transition-colors flex-shrink-0 ml-2" />
+                </a>
+
+                {/* Twitter / X Card */}
+                <a
+                  href={personal.twitter}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 hover:border-blue-500/40 hover:bg-slate-900/70 flex items-center justify-between group transition-all"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="p-2.5 rounded-lg bg-slate-800 text-white group-hover:scale-110 transition-transform flex-shrink-0">
+                      <FaXTwitter className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="text-sm font-semibold text-white group-hover:text-blue-400 transition-colors">
+                        Twitter / X
+                      </h4>
+                      <p className="text-xs text-slate-400 font-mono truncate">@{personal.twitterHandle}</p>
+                    </div>
+                  </div>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover:text-white transition-colors flex-shrink-0 ml-2" />
+                </a>
+
+                {/* Instagram Card */}
+                <a
+                  href={personal.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 hover:border-blue-500/40 hover:bg-slate-900/70 flex items-center justify-between group transition-all"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="p-2.5 rounded-lg bg-pink-500/10 text-pink-400 group-hover:scale-110 transition-transform flex-shrink-0">
+                      <FaInstagram className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="text-sm font-semibold text-white group-hover:text-blue-400 transition-colors">
+                        Instagram
+                      </h4>
+                      <p className="text-xs text-slate-400 font-mono truncate">@{personal.instagramHandle}</p>
+                    </div>
+                  </div>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover:text-white transition-colors flex-shrink-0 ml-2" />
+                </a>
               </div>
-              <p className="text-xs text-gray-300 leading-relaxed">
-                Available for internships, junior software engineer positions, and freelance projects. Let's create impactful solutions together!
-              </p>
             </div>
 
           </div>
 
           {/* Right Column: Contact Message Form (7 cols) */}
           <div className="lg:col-span-7">
-            <div className="p-8 sm:p-10 rounded-3xl bg-zinc-900/60 border border-white/10 backdrop-blur-xl shadow-2xl space-y-6">
+            <div className="p-6 sm:p-8 md:p-10 rounded-2xl bg-slate-900/60 border border-slate-800 backdrop-blur-xl shadow-xl space-y-5">
               <div>
-                <h3 className="text-2xl font-bold text-white">Send a Message</h3>
-                <p className="text-sm text-gray-400 mt-1">
-                  Fill out the form below to reach out directly to my personal inbox.
+                <h3 className="text-xl sm:text-2xl font-bold text-white">Send a Direct Message</h3>
+                <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                  Leave a note and I will get back to you promptly.
                 </p>
               </div>
 
               {formSubmitted ? (
-                <div className="p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-3">
-                  <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center">
-                    <Check className="w-6 h-6" />
+                <div className="p-6 rounded-xl bg-blue-500/10 border border-blue-500/30 text-center space-y-2.5">
+                  <div className="w-10 h-10 rounded-full bg-blue-500/20 text-blue-400 mx-auto flex items-center justify-center">
+                    <Check className="w-5 h-5" />
                   </div>
-                  <h4 className="text-lg font-semibold text-white">Thank You!</h4>
-                  <p className="text-sm text-gray-300">
-                    Your message draft has been opened in your email client. I will respond to your inquiry as soon as possible.
+                  <h4 className="text-base font-semibold text-white">Draft Opened</h4>
+                  <p className="text-xs sm:text-sm text-slate-300">
+                    Your message has been formatted in your email client. You can send it directly to {personal.email}.
                   </p>
                   <button
+                    type="button"
                     onClick={() => setFormSubmitted(false)}
-                    className="text-xs font-mono text-cyan-400 hover:underline pt-2"
+                    className="text-xs font-mono text-blue-400 hover:underline pt-1"
                   >
                     Send another message
                   </button>
@@ -203,65 +289,60 @@ export default function Contact() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {/* Name */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-mono text-gray-300">Your Name *</label>
+                      <label className="text-xs font-mono text-slate-300">Your Name *</label>
                       <input
                         type="text"
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="John Doe"
-                        className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-cyan-400 transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 transition-colors"
                       />
                     </div>
 
-                    {/* Email */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-mono text-gray-300">Your Email *</label>
+                      <label className="text-xs font-mono text-slate-300">Your Email *</label>
                       <input
                         type="email"
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="john@example.com"
-                        className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-cyan-400 transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 transition-colors"
                       />
                     </div>
                   </div>
 
-                  {/* Subject */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-gray-300">Subject</label>
+                    <label className="text-xs font-mono text-slate-300">Subject</label>
                     <input
                       type="text"
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      placeholder="Opportunity / Collaboration / Question"
-                      className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-cyan-400 transition-colors"
+                      placeholder="Internship / Project Opportunity / Inquiry"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 transition-colors"
                     />
                   </div>
 
-                  {/* Message */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-gray-300">Message *</label>
+                    <label className="text-xs font-mono text-slate-300">Message *</label>
                     <textarea
                       required
-                      rows={5}
+                      rows={4}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Hi Gezehagn, I came across your portfolio and would like to talk about..."
-                      className="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-cyan-400 transition-colors resize-none"
+                      placeholder="Hi Eliab, I saw your portfolio and would like to discuss..."
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-800 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-blue-500 transition-colors resize-none"
                     />
                   </div>
 
-                  {/* Submit Button */}
                   <button
                     type="submit"
-                    className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-black font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.01] active:scale-[0.99] transition-all"
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-sm shadow-blue-600/20 transition-all hover:scale-[1.01] active:scale-[0.99]"
                   >
                     <Send className="w-4 h-4" />
-                    <span>Send Message to Gezehagn</span>
+                    <span>Send Message</span>
                   </button>
                 </form>
               )}

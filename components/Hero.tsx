@@ -3,169 +3,197 @@
 import { useState } from "react";
 import { portfolioData } from "@/data/portfolio-data";
 import {
-  ArrowDown,
-  Mail,
-  FileText,
   MapPin,
-  Sparkles,
   ExternalLink,
   ChevronRight,
-  Code2
+  Mail,
+  Code2,
+  FileText,
 } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { FaGithub, FaTelegram, FaInstagram, FaXTwitter, FaLinkedin } from "react-icons/fa6";
 
 export default function Hero() {
   const [imageError, setImageError] = useState(false);
   const { personal } = portfolioData;
 
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
-      {/* Background radial glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/3 right-10 w-[350px] h-[350px] bg-violet-600/10 rounded-full blur-[100px] pointer-events-none" />
+    <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-20 md:pt-40 md:pb-24 overflow-hidden">
+      {/* Background radial accent glow - strict single accent color */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           
-          {/* Left Column: Text & CTAs (7 cols) */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-            {/* Status Chip */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md shadow-inner text-xs sm:text-sm text-cyan-300">
-              <Sparkles className="w-4 h-4 text-cyan-400" />
+          {/* Left Column: Introduction & CTAs (7 cols) */}
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left">
+            {/* Status Pill */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs sm:text-sm text-slate-300 font-mono">
+              <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
               <span>4th-Year Software Engineering Student</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-              <span className="text-gray-400">Ethiopia</span>
+              <span className="text-slate-500">•</span>
+              <span className="text-blue-400">Wolkite University</span>
             </div>
 
             {/* Main Greeting & Name */}
-            <div className="space-y-3">
-              <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                Hi, I'm{" "}
-                <span className="gradient-text-accent">
-                  {personal.name}
-                </span>
+            <div className="space-y-2">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                Hi, I'm <span className="text-blue-500">{personal.name}</span>
               </h1>
-              <p className="text-xl sm:text-2xl font-semibold text-gray-300">
-                Aspiring Full-Stack Web & Mobile Developer
+              <p className="text-lg sm:text-2xl font-semibold text-slate-300">
+                {personal.shortTitle}
               </p>
             </div>
 
-            {/* Concise Pitch */}
-            <p className="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Passionate about turning ideas into high-performance digital products. Specializing in{" "}
-              <span className="text-cyan-400 font-medium">Next.js</span>,{" "}
-              <span className="text-cyan-400 font-medium">Tailwind CSS</span>,{" "}
-              <span className="text-cyan-400 font-medium">shadcn/ui</span>, and{" "}
-              <span className="text-cyan-400 font-medium">Python</span> backend services, with a strong focus on clean code, responsive design, and AI-enabled software.
+            {/* Pitch */}
+            <p className="text-sm sm:text-base md:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Passionate about turning ideas into high-performance digital products.
+              Specializing in <span className="text-slate-200 font-medium">Next.js App Router</span>,{" "}
+              <span className="text-slate-200 font-medium">React</span>,{" "}
+              <span className="text-slate-200 font-medium">TypeScript</span>, and{" "}
+              <span className="text-slate-200 font-medium">Tailwind CSS</span>, backed by{" "}
+              <span className="text-slate-200 font-medium">Python</span> and relational databases.
             </p>
 
-            {/* Location & Quick Meta */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-sm text-gray-400 pt-1">
+            {/* Location & Availability Meta */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs sm:text-sm text-slate-400 pt-1">
               <div className="flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-cyan-400" />
+                <MapPin className="w-4 h-4 text-blue-400" />
                 <span>{personal.location}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                <span className="text-emerald-400 font-medium">{personal.availability.details}</span>
+                <span className="w-2 h-2 rounded-full bg-blue-500" />
+                <span className="text-slate-300">Open for internships & junior roles</span>
               </div>
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-2">
               <a
                 href="#projects"
-                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-black font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-md shadow-blue-600/20 hover:scale-[1.01] active:scale-[0.99] transition-all"
               >
-                <span>View My Work</span>
+                <span>View Projects</span>
                 <ChevronRight className="w-4 h-4" />
               </a>
 
               <a
-                href="#contact"
-                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white font-medium text-sm border border-white/10 hover:border-cyan-500/40 backdrop-blur-sm transition-all"
+                href="/resume"
+                className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white font-medium text-sm border border-slate-800 hover:border-blue-500/40 transition-all"
               >
-                <Mail className="w-4 h-4 text-cyan-400" />
-                <span>Get in Touch</span>
+                <FileText className="w-4 h-4 text-blue-400" />
+                <span>View CV / Resume</span>
               </a>
 
               <a
                 href={personal.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white text-sm border border-white/10 transition-all"
+                className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900/60 hover:bg-slate-800 text-slate-300 hover:text-white text-sm border border-slate-800 transition-all"
               >
                 <FaGithub className="w-4 h-4" />
                 <span>GitHub</span>
-                <ExternalLink className="w-3.5 h-3.5 text-gray-500" />
+                <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
               </a>
             </div>
 
+            {/* Quick Social Badges */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1 text-xs text-slate-400 font-mono">
+              <span className="text-slate-500">Connect:</span>
+              <a
+                href={personal.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-blue-400 transition-colors"
+                title="LinkedIn Profile"
+              >
+                <FaLinkedin className="w-3.5 h-3.5 text-blue-400" />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href={personal.telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-blue-400 transition-colors"
+                title="Telegram @Ebenaab"
+              >
+                <FaTelegram className="w-3.5 h-3.5 text-blue-400" />
+                <span>{personal.telegramHandle}</span>
+              </a>
+              <a
+                href={personal.twitter}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-colors"
+                title="Twitter / X @eliab7777"
+              >
+                <FaXTwitter className="w-3.5 h-3.5 text-slate-400" />
+                <span>@{personal.twitterHandle}</span>
+              </a>
+              <a
+                href={personal.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-pink-400 transition-colors"
+                title="Instagram @eliab451"
+              >
+                <FaInstagram className="w-3.5 h-3.5 text-pink-400" />
+                <span>@{personal.instagramHandle}</span>
+              </a>
+            </div>
           </div>
 
-          {/* Right Column: Visual Avatar & Tech Card (5 cols) */}
+          {/* Right Column: Profile Card (5 cols) */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-72 sm:w-80 md:w-96 group">
-              {/* Outer decorative ambient glows */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500 via-indigo-500 to-emerald-500 rounded-3xl blur-xl opacity-30 group-hover:opacity-60 transition duration-1000 group-hover:duration-200" />
-              
-              {/* Main Card Frame */}
-              <div className="relative rounded-3xl bg-[#0e121b] border border-white/10 p-6 shadow-2xl backdrop-blur-2xl">
-                {/* Top Terminal Bar */}
-                <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+            <div className="relative w-full max-w-sm sm:max-w-md group">
+              {/* Card Container */}
+              <div className="relative rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 shadow-xl backdrop-blur-xl">
+                {/* Window Header */}
+                <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
                   <div className="flex items-center gap-1.5">
-                    <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-slate-700" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-slate-700" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-slate-700" />
                   </div>
-                  <div className="text-xs font-mono text-gray-400 flex items-center gap-1">
-                    <Code2 className="w-3.5 h-3.5 text-cyan-400" />
+                  <div className="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+                    <Code2 className="w-3.5 h-3.5 text-blue-400" />
                     <span>gezehagn.tsx</span>
                   </div>
                 </div>
 
                 {/* Avatar Display */}
-                <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-gradient-to-br from-zinc-800 to-zinc-950 border border-white/10 flex items-center justify-center">
+                <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center">
                   {!imageError ? (
                     <img
                       src="/profile.jpg"
                       alt={personal.name}
                       onError={() => setImageError(true)}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover object-center"
                     />
-                  ) : null}
-
-                  {/* Elegant Fallback Avatar if profile.jpg is not yet added */}
-                  {imageError && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-900 via-zinc-900 to-black">
-                      <div className="relative w-28 h-28 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 p-1 mb-3 shadow-lg shadow-cyan-500/20">
-                        <div className="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center">
-                          <span className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 font-mono">
-                            GL
-                          </span>
-                        </div>
+                  ) : (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-950">
+                      <div className="w-20 h-20 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center mb-3 text-2xl font-bold text-blue-400 font-mono">
+                        GL
                       </div>
                       <h4 className="text-white font-semibold text-base">{personal.name}</h4>
-                      <p className="text-xs text-cyan-400 mt-1 font-mono">Full-Stack Engineer</p>
-                      <p className="text-[11px] text-gray-400 mt-2 px-2">
-                        Add <code className="text-cyan-300">public/profile.jpg</code> to display your photo
-                      </p>
+                      <p className="text-xs text-blue-400 mt-1 font-mono">Software Engineering Student</p>
+                      <p className="text-xs text-slate-400 mt-1 font-mono">Wolkite University</p>
                     </div>
                   )}
 
-                  {/* Corner Badge */}
-                  <div className="absolute bottom-3 left-3 right-3 p-2 rounded-xl bg-black/70 backdrop-blur-md border border-white/10 flex items-center justify-between text-xs">
-                    <span className="text-gray-300 font-mono">Status:</span>
-                    <span className="text-emerald-400 font-medium flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      Active Student & Dev
+                  {/* Corner Status Pill */}
+                  <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-lg bg-slate-950/80 backdrop-blur-md border border-slate-800 flex items-center justify-between text-xs">
+                    <span className="text-slate-400 font-mono">Standing:</span>
+                    <span className="text-blue-400 font-mono font-medium flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
+                      Senior (4th Year)
                     </span>
                   </div>
                 </div>
 
-                {/* Tech Highlights Footer */}
-                <div className="mt-4 pt-3 flex items-center justify-between text-xs text-gray-400 font-mono">
-                  <span>Stack: Next.js • Python • PostgreSQL</span>
+                {/* Stack Footer */}
+                <div className="mt-4 pt-3 flex items-center justify-between text-xs text-slate-400 font-mono">
+                  <span>Stack: Next.js • TypeScript • Python</span>
+                  <span className="text-blue-400">@{personal.handle}</span>
                 </div>
               </div>
             </div>
@@ -174,16 +202,14 @@ export default function Hero() {
         </div>
 
         {/* Bottom Metrics Bar */}
-        <div className="mt-16 sm:mt-20 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div className="mt-14 sm:mt-16 pt-8 border-t border-slate-800/80 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
           {personal.stats.map((stat, idx) => (
-            <div key={idx} className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-mono">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
-                  {stat.value}
-                </span>
+            <div key={idx} className="p-3 rounded-xl bg-slate-900/30 border border-slate-800/50 space-y-1">
+              <div className="text-xl sm:text-2xl font-bold text-blue-400 font-mono">
+                {stat.value}
               </div>
-              <div className="text-sm font-semibold text-gray-300">{stat.label}</div>
-              <div className="text-xs text-gray-400">{stat.subtext}</div>
+              <div className="text-xs sm:text-sm font-medium text-slate-200">{stat.label}</div>
+              <div className="text-[11px] text-slate-500 font-mono">{stat.subtext}</div>
             </div>
           ))}
         </div>

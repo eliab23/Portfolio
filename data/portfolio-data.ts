@@ -3,7 +3,7 @@ export interface Project {
   title: string;
   subtitle: string;
   description: string;
-  category: "Full-Stack" | "Web System" | "Mobile & UI";
+  category: "Full-Stack" | "Frontend" | "System";
   technologies: string[];
   features: string[];
   githubUrl: string;
@@ -27,37 +27,114 @@ export interface EducationItem {
   highlights: string[];
 }
 
+export interface RoadmapItem {
+  phase: string;
+  title: string;
+  status: "In Progress" | "Upcoming" | "Completed";
+  description: string;
+  topics: string[];
+}
+
 export const portfolioData = {
   personal: {
     name: "Gezehagn Lema",
-    title: "4th-Year Software Engineering Student & Aspiring Full-Stack Developer",
-    shortTitle: "Full-Stack Web & Mobile Developer",
-    tagline: "Building modern, intuitive, and responsive digital experiences with Next.js, Python, and cutting-edge web technologies.",
+    preferredName: "Gezehagn",
+    handle: "eliab23",
+    title: "4th-Year Software Engineering Student & Full-Stack Developer",
+    shortTitle: "Full-Stack Developer",
+    tagline:
+      "4th-year Software Engineering student building responsive, high-performance web applications with Next.js, TypeScript, React, and Python.",
     location: "Addis Ababa, Ethiopia",
+    institution: "Wolkite University",
     timezone: "UTC+3 (EAT)",
     email: "gezahagnlema4@gmail.com",
     phone: "0925508463",
     internationalPhone: "+251 925 508 463",
     github: "https://github.com/eliab23",
-    linkedin: "https://linkedin.com",
-    twitter: "https://x.com",
+    linkedin: "https://www.linkedin.com/in/gezehagn-lema-b78784444",
+    linkedinHandle: "gezehagn-lema",
+    telegram: "https://t.me/Ebenaab",
+    telegramHandle: "@Ebenaab",
+    instagram: "https://instagram.com/eliab451",
+    instagramHandle: "eliab451",
+    twitter: "https://x.com/eliab7777",
+    twitterHandle: "eliab7777",
+    socials: [
+      {
+        name: "LinkedIn",
+        url: "https://www.linkedin.com/in/gezehagn-lema-b78784444",
+        handle: "Gezehagn Lema",
+        platform: "linkedin",
+      },
+      {
+        name: "GitHub",
+        url: "https://github.com/eliab23",
+        handle: "eliab23",
+        platform: "github",
+      },
+      {
+        name: "Telegram",
+        url: "https://t.me/Ebenaab",
+        handle: "@Ebenaab",
+        platform: "telegram",
+      },
+      {
+        name: "Twitter / X",
+        url: "https://x.com/eliab7777",
+        handle: "@eliab7777",
+        platform: "twitter",
+      },
+      {
+        name: "Instagram",
+        url: "https://instagram.com/eliab451",
+        handle: "@eliab451",
+        platform: "instagram",
+      },
+    ],
     availability: {
       status: "Available for Opportunities",
-      details: "Open to internships, junior developer roles, and freelance collaborations",
+      details: "Open to software engineering internships, junior roles & freelance projects",
       isAvailable: true,
     },
     bio: [
-      "I am a 4th-year Software Engineering student based in Ethiopia with a strong passion for building modern, responsive, and user-friendly web and mobile applications.",
-      "I thrive on turning ideas into practical, high-impact digital solutions through clean code, thoughtful architecture, and hands-on experimentation. My primary focus revolves around modern JavaScript ecosystems—specifically Next.js, Tailwind CSS, and shadcn/ui—paired with Python for backend services and PostgreSQL for persistent data.",
-      "Beyond core web development, I am deeply intrigued by mobile application development and emerging AI-powered technologies, constantly expanding my engineering toolkit to build fast, scalable, and accessible software."
+      "I am a 4th-year Software Engineering student at Wolkite University in Ethiopia, passionate about building modern, scalable, and accessible software.",
+      "My core focus is full-stack web development with the modern TypeScript and React ecosystem—specifically Next.js App Router, Tailwind CSS, and shadcn/ui—paired with Python, REST APIs, and relational databases like PostgreSQL and Prisma.",
+      "I follow a disciplined, continuous learning new things.",
     ],
     stats: [
-      { label: "Year of Study", value: "4th Year", subtext: "BSc Software Eng." },
-      { label: "Core Projects", value: "3+", subtext: "Production & Academic" },
-      { label: "Tech Stack", value: "10+", subtext: "Modern Tools & Libs" },
-      { label: "Passion", value: "100%", subtext: "Continuous Learner" }
+      { label: "Academic Standing", value: "4th Year", subtext: "Wolkite University" },
+      { label: "GitHub Repositories", value: "8+", subtext: "Public & Active" },
+      { label: "Core Stack", value: "Next.js & TS", subtext: "React, Tailwind & Python" },
+      { label: "Location", value: "Ethiopia", subtext: "Addis Ababa (UTC+3)" },
     ],
   },
+
+  roadmap: [
+    {
+      phase: "Phase 1",
+      title: "Core JavaScript & Asynchronous Foundations",
+      status: "In Progress",
+      description:
+        "Deep dive into execution context, closures, higher-order array methods (map, filter, reduce), async/await, and promises for rock-solid problem-solving.",
+      topics: ["Execution Scope", "Array Manipulation", "Callbacks & Promises", "Async/Await APIs"],
+    },
+    {
+      phase: "Phase 2",
+      title: "Advanced React & Next.js Architecture",
+      status: "In Progress",
+      description:
+        "Building production-ready frontend architectures with Next.js App Router, Server Components, client state patterns, and accessible design systems.",
+      topics: ["React 19 Hooks", "Server Components", "Route Handlers", "Performance Tuning"],
+    },
+    {
+      phase: "Phase 3",
+      title: "Full-Stack Web Systems & Internship Prep",
+      status: "Upcoming",
+      description:
+        "Shipping full-stack applications with PostgreSQL database schemas, authentication, and RESTful APIs while preparing for technical software engineering internships.",
+      topics: ["Database Schemas", "Authentication", "API Security", "System Design"],
+    },
+  ] as RoadmapItem[],
 
   skills: [
     {
@@ -66,12 +143,12 @@ export const portfolioData = {
       skills: [
         { name: "Next.js (App Router)", level: "Advanced", highlight: true },
         { name: "React", level: "Advanced", highlight: true },
-        { name: "Tailwind CSS", level: "Advanced", highlight: true },
-        { name: "shadcn/ui", level: "Advanced", highlight: true },
+        { name: "TypeScript", level: "Proficient", highlight: true },
         { name: "JavaScript (ES6+)", level: "Advanced", highlight: true },
-        { name: "HTML5 & Semantic Web", level: "Mastery" },
-        { name: "CSS3 & Modern Layouts", level: "Advanced" },
-        { name: "Responsive UI/UX Design", level: "Advanced" },
+        { name: "Tailwind CSS", level: "Advanced", highlight: true },
+        { name: "shadcn/ui", level: "Proficient", highlight: true },
+        { name: "Responsive UI/UX", level: "Advanced", highlight: true },
+        { name: "HTML5 & CSS3", level: "Advanced" },
       ],
     },
     {
@@ -80,104 +157,143 @@ export const portfolioData = {
       skills: [
         { name: "Python", level: "Proficient", highlight: true },
         { name: "PostgreSQL", level: "Proficient", highlight: true },
-        { name: "RESTful API Design", level: "Proficient", highlight: true },
-        { name: "Next.js Server Actions", level: "Intermediate" },
-        { name: "Database Schema Modeling", level: "Proficient" },
-        { name: "CRUD Operations & SQL", level: "Proficient" },
+        { name: "Prisma ORM", level: "Intermediate", highlight: true },
+        { name: "RESTful APIs", level: "Proficient", highlight: true },
+        { name: "Next.js Server Actions", level: "Proficient" },
+        { name: "SQL & Relational Schemas", level: "Proficient" },
       ],
     },
     {
-      title: "Mobile & Architecture",
-      icon: "Smartphone",
-      skills: [
-        { name: "Mobile App Development", level: "Intermediate", highlight: true },
-        { name: "UI Architecture & Components", level: "Advanced" },
-        { name: "Cross-Platform Principles", level: "Intermediate" },
-        { name: "AI Technologies & APIs", level: "Enthusiast" },
-      ],
-    },
-    {
-      title: "Tools, Workflow & DevOps",
+      title: "Tools & Deployment",
       icon: "GitBranch",
       skills: [
         { name: "Git & GitHub", level: "Proficient", highlight: true },
-        { name: "VS Code & DevTools", level: "Advanced" },
-        { name: "Agile & Team Collaboration", level: "Proficient" },
-        { name: "Performance Optimization", level: "Intermediate" },
+        { name: "VS Code", level: "Advanced" },
+        { name: "Vercel Deployment", level: "Proficient", highlight: true },
+        { name: "npm & Node.js", level: "Proficient" },
+        { name: "Agile & Team Workflows", level: "Proficient" },
       ],
     },
   ] as SkillCategory[],
 
   projects: [
     {
-      id: "book-management-system",
-      title: "Book Management Web Application",
-      subtitle: "Full-Stack Digital Library & Resource Management Platform",
+      id: "movie-app",
+      title: "Movie Discovery Web App",
+      subtitle: "Interactive Cinema Guide & Media Explorer",
       description:
-        "A full-stack web application designed for cataloging, searching, and managing books, cover images, and digital PDF resources. Engineered with a responsive UI and PostgreSQL database persistence.",
+        "A responsive movie discovery and exploration web application built with Next.js and TypeScript. Features categorized genres, trending media feeds, instant search, and detailed modal views.",
+      category: "Frontend",
+      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "REST API", "Vercel"],
+      features: [
+        "Dynamic feed showcasing trending and top-rated titles",
+        "Instant title search and category-based filtering",
+        "Responsive media cards and detailed movie overviews",
+        "Deployed live on Vercel with optimized rendering",
+      ],
+      githubUrl: "https://github.com/eliab23/Movie-App",
+      demoUrl: "https://movie-app-phi-dun.vercel.app",
+      featured: true,
+    },
+    {
+      id: "book-site",
+      title: "Book Site & Reading Platform",
+      subtitle: "Christian Literature Catalog & Digital Library",
+      description:
+        "A digital reading and book platform built with Next.js, TypeScript, and database persistence. Designed to catalog Christian literature and books with search, categorization, and responsive reading views.",
       category: "Full-Stack",
-      technologies: ["Next.js", "React", "PostgreSQL", "Tailwind CSS", "shadcn/ui", "REST APIs"],
+      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Vercel"],
       features: [
-        "Interactive catalog with real-time title, author, and genre search",
-        "Secure digital asset management for cover images and PDF documents",
-        "Relational database modeling with PostgreSQL for persistent book records",
-        "Responsive, high-contrast dashboard with dark theme support",
+        "Interactive catalog with title, author, and genre search",
+        "Persistent record storage and structured metadata schema",
+        "Mobile-first responsive reader layout with high readability",
+        "Live deployment with production asset delivery",
       ],
-      githubUrl: "https://github.com/eliab23",
-      demoUrl: "https://github.com/eliab23",
+      githubUrl: "https://github.com/eliab23/book_site",
+      demoUrl: "https://book-site-beta-eight.vercel.app",
       featured: true,
     },
     {
-      id: "cafeteria-management-system",
-      title: "Cafeteria Management System",
-      subtitle: "Automated Food Service & Order Workflow System",
+      id: "satori-cinema-app",
+      title: "Satori Cinema Platform",
+      subtitle: "Modern Cinema-Style Streaming Interface",
       description:
-        "A robust web-based management platform built to streamline cafeteria operations, live menu scheduling, order ticketing, and daily sales/inventory tracking.",
-      category: "Web System",
-      technologies: ["JavaScript", "Python", "Relational Database", "Tailwind CSS", "Responsive UI"],
+        "A cinema-oriented streaming web application focusing on high-contrast visual hierarchy, responsive catalog navigation, and component-driven architecture.",
+      category: "Frontend",
+      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
       features: [
-        "Dynamic digital menu board with real-time item availability status",
-        "Order placement and checkout tracking system for staff and customers",
-        "Administrative dashboard for menu configuration, sales reporting, and record keeping",
-        "Mobile-first responsive interface optimized for touch devices and tablets",
+        "Cinema-grade high-contrast layout optimized for desktop and mobile",
+        "Modular UI components using Next.js App Router patterns",
+        "Fluid navigation and responsive media preview grids",
       ],
-      githubUrl: "https://github.com/eliab23",
-      demoUrl: "https://github.com/eliab23",
+      githubUrl: "https://github.com/eliab23/-Satori-Cinema-App",
       featured: true,
     },
     {
-      id: "personal-dev-portfolio-suite",
-      title: "Personal Web & Mobile Development Suite",
-      subtitle: "Experimental Projects, Mobile Prototypes & Modern UI Components",
+      id: "lost-and-found-system",
+      title: "Campus Lost & Found System",
+      subtitle: "Web-Based Incident & Asset Recovery Portal",
       description:
-        "A collection of exploratory applications and prototypes focusing on modern web interfaces, mobile interactions, Python scripting, and AI-enabled developer tools.",
-      category: "Mobile & UI",
-      technologies: ["React", "JavaScript", "Python", "Tailwind CSS", "Mobile Frameworks", "Git"],
+        "A practical campus management system developed for students and university staff to report, track, and reclaim lost items with structured claim verification.",
+      category: "System",
+      technologies: ["TypeScript", "Next.js", "Database", "Tailwind CSS"],
       features: [
-        "Interactive component playground with reusable UI patterns and micro-animations",
-        "Mobile UI prototypes emphasizing accessibility, touch gestures, and clean typography",
-        "Python automation scripts for data transformation and file processing",
-        "Continuous iteration and version-controlled GitHub repositories",
+        "Structured reporting forms for lost and found campus articles",
+        "Searchable public repository with status tagging",
+        "Verification and ownership confirmation workflow",
       ],
-      githubUrl: "https://github.com/eliab23",
-      demoUrl: "https://github.com/eliab23",
+      githubUrl: "https://github.com/eliab23/lostAndFoundManagementSystem",
       featured: true,
+    },
+    {
+      id: "todo-list",
+      title: "Productivity Task Manager",
+      subtitle: "Minimalist Task Management App",
+      description:
+        "A clean, responsive task management tool designed for personal workflow organization with real-time state tracking and intuitive controls.",
+      category: "Frontend",
+      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+      features: [
+        "Fast task creation, status toggling, and priority filtering",
+        "Responsive, distraction-free interface",
+        "Deployed live on Vercel",
+      ],
+      githubUrl: "https://github.com/eliab23/todo-list",
+      demoUrl: "https://todo-list-five-xi-80.vercel.app",
+      featured: false,
+    },
+    {
+      id: "profile-app",
+      title: "Profile Dashboard Showcase",
+      subtitle: "Responsive Profile & Metrics Component Suite",
+      description:
+        "A component showcase application displaying responsive user profile cards, personal metrics, and contact action triggers.",
+      category: "Frontend",
+      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+      features: [
+        "Modular profile card design with adaptive layouts",
+        "Clean metric summaries and interactive links",
+        "Live deployment on Vercel",
+      ],
+      githubUrl: "https://github.com/eliab23/profile-app",
+      demoUrl: "https://profile-app-sigma-five.vercel.app",
+      featured: false,
     },
   ] as Project[],
 
   education: [
     {
-      degree: "BSc. Software Engineering — 4th Year (Senior)",
-      institution: "University in Ethiopia",
+      degree: "BSc in Software Engineering (4th Year / Senior)",
+      institution: "Wolkite University",
       period: "2022 — Present (Expected 2026)",
-      status: "In Progress (Final Year)",
+      status: "In Progress (Senior Year)",
       location: "Ethiopia",
       description:
-        "Pursuing an intensive undergraduate degree covering full software lifecycles, advanced data structures, database administration, software architecture, and modern application engineering.",
+        "Comprehensive undergraduate software engineering education covering software architecture, data structures & algorithms, database systems, object-oriented design, and modern web application development.",
       highlights: [
-        "In-depth focus on Software Design Patterns, Systems Architecture, and Database Systems",
-        "Active team lead in collaborative software project development and agile sprints",
-        "Final-year capstone project and thesis development in modern web/mobile systems",
+        "Core competencies in Systems Architecture, Database Management & Design Patterns",
+        "Practical team development adhering to Agile methodologies and clean code principles",
+        "Senior capstone project focusing on practical full-stack web solutions",
       ],
     },
   ] as EducationItem[],
@@ -186,26 +302,20 @@ export const portfolioData = {
     {
       title: "Full-Stack Web Development",
       description:
-        "Building end-to-end web applications with Next.js, React, Tailwind CSS, and Python/PostgreSQL backends that are fast, accessible, and production-ready.",
+        "Developing end-to-end web applications with Next.js, React, TypeScript, and Python/PostgreSQL backends that are fast, reliable, and accessible.",
       icon: "Globe",
     },
     {
-      title: "Responsive UI/UX Development",
+      title: "Responsive Frontend Engineering",
       description:
-        "Translating wireframes and designs into pixel-perfect, accessible, and mobile-friendly components with modern micro-interactions and smooth performance.",
-      icon: "Smartphone",
+        "Crafting pixel-perfect, mobile-first responsive interfaces using Tailwind CSS and shadcn/ui with smooth interactions and consistent typography.",
+      icon: "Layout",
     },
     {
-      title: "Database & API Design",
+      title: "API & Database Architecture",
       description:
-        "Designing relational database schemas (PostgreSQL) and RESTful API endpoints for secure, scalable data exchange between client and server.",
+        "Designing relational database schemas (PostgreSQL, Prisma) and RESTful API endpoints for secure, structured client-server communication.",
       icon: "Database",
-    },
-    {
-      title: "Modern UI Engineering (shadcn/ui)",
-      description:
-        "Crafting clean, accessible, dark-mode ready interfaces using Tailwind CSS and Radix/shadcn design systems.",
-      icon: "Code2",
     },
   ],
 };

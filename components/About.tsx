@@ -1,120 +1,101 @@
 import { portfolioData } from "@/data/portfolio-data";
 import {
-  Code,
   Globe,
+  Layout,
   Database,
-  Smartphone,
   CheckCircle2,
-  Cpu,
   GraduationCap,
-  Sparkles
+  Sparkles,
+  ArrowRight,
 } from "lucide-react";
 
 export default function About() {
-  const { personal, services } = portfolioData;
+  const { personal, services, roadmap } = portfolioData;
 
-  const iconMap: Record<string, React.ReactNode> = {
-    Globe: <Globe className="w-6 h-6 text-cyan-400" />,
-    Smartphone: <Smartphone className="w-6 h-6 text-violet-400" />,
-    Database: <Database className="w-6 h-6 text-emerald-400" />,
-    Code2: <Code className="w-6 h-6 text-blue-400" />,
+  const serviceIcons: Record<string, React.ReactNode> = {
+    Globe: <Globe className="w-5 h-5 text-blue-400" />,
+    Layout: <Layout className="w-5 h-5 text-blue-400" />,
+    Database: <Database className="w-5 h-5 text-blue-400" />,
   };
 
+  const corePrinciples = [
+    "Clean, modular, and maintainable TypeScript code",
+    "Mobile-first responsive design for all screen sizes",
+    "Practical problem-solving backed by database schemas",
+    "Active continuous learning and rapid project delivery",
+  ];
+
   return (
-    <section id="about" className="py-20 md:py-28 relative">
+    <section id="about" className="py-16 sm:py-20 md:py-24 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-mono text-cyan-400 uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Background & Story</span>
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-2.5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono text-blue-400 uppercase tracking-wider">
+            <span>About & Direction</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            About Me & What Drives Me
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+            Background & Focus
           </h2>
-          <p className="text-gray-400 text-base sm:text-lg">
-            A software engineering student dedicated to turning complex problems into intuitive, high-impact web and mobile solutions.
+          <p className="text-slate-400 text-sm sm:text-base">
+            Software engineering student at Wolkite University combining rigorous computer science foundations with hands-on full-stack development.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           
           {/* Left Column: Narrative & Values (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="p-8 rounded-3xl bg-zinc-900/60 border border-white/10 backdrop-blur-xl shadow-xl space-y-4">
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <GraduationCap className="w-5 h-5 text-cyan-400" />
+            <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-slate-800 backdrop-blur-xl space-y-4">
+              <h3 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                <GraduationCap className="w-5 h-5 text-blue-400" />
                 <span>The Engineering Journey</span>
               </h3>
               
-              <div className="space-y-4 text-gray-300 leading-relaxed text-base">
+              <div className="space-y-3.5 text-slate-300 leading-relaxed text-sm sm:text-base">
                 {personal.bio.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
               </div>
 
               {/* Guiding Principles */}
-              <div className="pt-6 border-t border-white/10 space-y-3">
-                <h4 className="text-sm font-semibold text-gray-200 uppercase tracking-wider font-mono">
-                  My Core Engineering Principles
+              <div className="pt-5 border-t border-slate-800 space-y-3">
+                <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider font-mono">
+                  Core Development Principles
                 </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-300">
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-1 flex-shrink-0" />
-                    <span>Clean, modular, and self-documenting code</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-1 flex-shrink-0" />
-                    <span>Responsive, mobile-first design principles</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-1 flex-shrink-0" />
-                    <span>User-centered accessibility and ergonomics</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-1 flex-shrink-0" />
-                    <span>Relentless curiosity & rapid hands-on learning</span>
-                  </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-300">
+                  {corePrinciples.map((principle, idx) => (
+                    <div key={idx} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
+                      <span>{principle}</span>
+                    </div>
+                  ))}
                 </div>
-              </div>
-            </div>
-
-            {/* Quick Quote / Motivation Banner */}
-            <div className="p-6 rounded-2xl bg-gradient-to-r from-cyan-950/40 via-zinc-900 to-indigo-950/40 border border-cyan-500/20 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center flex-shrink-0">
-                <Cpu className="w-6 h-6 text-cyan-400" />
-              </div>
-              <div>
-                <p className="text-sm text-gray-200 italic font-medium">
-                  "I believe software is most powerful when it bridges real human needs with elegant engineering."
-                </p>
-                <p className="text-xs text-cyan-400 mt-1 font-mono">— Gezehagn Lema</p>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Services & Capabilities Grid (5 cols) */}
+          {/* Right Column: Focus Areas (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
-            <h3 className="text-lg font-bold text-white font-mono flex items-center gap-2 mb-2">
-              <span>What I Bring to the Table</span>
+            <h3 className="text-base sm:text-lg font-bold text-white font-mono flex items-center gap-2 mb-2">
+              <span>Primary Technical Focus</span>
             </h3>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               {services.map((service, index) => (
                 <div
                   key={index}
-                  className="p-5 rounded-2xl bg-zinc-900/40 border border-white/5 hover:border-cyan-500/30 hover:bg-zinc-900/80 transition-all duration-300 group"
+                  className="p-5 rounded-xl bg-slate-900/40 border border-slate-800/80 hover:border-blue-500/40 hover:bg-slate-900/70 transition-all group"
                 >
-                  <div className="flex items-start gap-4">
-                    <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 group-hover:scale-110 transition-transform">
-                      {iconMap[service.icon] || <Code className="w-6 h-6 text-cyan-400" />}
+                  <div className="flex items-start gap-3.5">
+                    <div className="p-2.5 rounded-lg bg-slate-800/80 border border-slate-700/60 group-hover:border-blue-500/40 transition-colors">
+                      {serviceIcons[service.icon] || <Globe className="w-5 h-5 text-blue-400" />}
                     </div>
                     <div className="space-y-1">
-                      <h4 className="text-base font-semibold text-white group-hover:text-cyan-300 transition-colors">
+                      <h4 className="text-sm sm:text-base font-semibold text-white group-hover:text-blue-400 transition-colors">
                         {service.title}
                       </h4>
-                      <p className="text-sm text-gray-400 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
                         {service.description}
                       </p>
                     </div>

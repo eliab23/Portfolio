@@ -1,74 +1,123 @@
 import { portfolioData } from "@/data/portfolio-data";
-import { Github, Mail, Phone, ArrowUp, Heart } from "lucide-react";
+import { Mail, Phone, ArrowUp } from "lucide-react";
+import { FaGithub, FaTelegram, FaInstagram, FaXTwitter, FaLinkedin } from "react-icons/fa6";
 
 export default function Footer() {
   const { personal } = portfolioData;
 
-  const currentYear = 2026;
-
   return (
-    <footer className="border-t border-white/10 bg-black/60 backdrop-blur-md relative z-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <footer className="border-t border-slate-800 bg-slate-950/70 backdrop-blur-md relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center justify-between">
           
-          {/* Left Column: Monogram & Bio (6 cols) */}
-          <div className="md:col-span-6 space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 text-black font-extrabold text-sm shadow-md shadow-cyan-500/20 font-mono">
+          {/* Left Column: Monogram & Summary (6 cols) */}
+          <div className="md:col-span-6 space-y-2.5">
+            <div className="flex items-center gap-2.5">
+              <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-blue-600 text-white font-extrabold text-xs font-mono">
                 GL
               </span>
-              <span className="text-lg font-bold text-white font-mono tracking-tight">
+              <span className="text-base sm:text-lg font-bold text-white font-mono tracking-tight">
                 {personal.name}
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-gray-400 max-w-md leading-relaxed">
-              {personal.title} based in {personal.location}. Focused on building responsive, human-centered web and mobile experiences.
+            <p className="text-xs sm:text-sm text-slate-400 max-w-md leading-relaxed">
+              4th-Year Software Engineering student at Wolkite University, based in {personal.location}.
+              Focused on modern web and full-stack software development.
             </p>
           </div>
 
-          {/* Center Column: Quick Nav Links (3 cols) */}
+          {/* Center Column: Quick Nav (3 cols) */}
           <div className="md:col-span-3">
-            <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-gray-400">
-              <a href="#about" className="hover:text-cyan-400 transition-colors">About</a>
-              <a href="#skills" className="hover:text-cyan-400 transition-colors">Skills</a>
-              <a href="#projects" className="hover:text-cyan-400 transition-colors">Projects</a>
-              <a href="#education" className="hover:text-cyan-400 transition-colors">Education</a>
-              <a href="#contact" className="hover:text-cyan-400 transition-colors">Contact</a>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-slate-400">
+              <a href="#about" className="hover:text-blue-400 transition-colors">About</a>
+              <a href="#roadmap" className="hover:text-blue-400 transition-colors">Roadmap</a>
+              <a href="#skills" className="hover:text-blue-400 transition-colors">Skills</a>
+              <a href="#projects" className="hover:text-blue-400 transition-colors">Projects</a>
+              <a href="#education" className="hover:text-blue-400 transition-colors">Education</a>
+              <a href="#contact" className="hover:text-blue-400 transition-colors">Contact</a>
             </div>
           </div>
 
           {/* Right Column: Socials & Back to Top (3 cols) */}
-          <div className="md:col-span-3 flex md:justify-end items-center gap-3">
+          <div className="md:col-span-3 flex md:justify-end items-center flex-wrap gap-2">
+            <a
+              href={personal.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-blue-400 border border-slate-800 transition-colors"
+              aria-label="Telegram (@Ebenaab)"
+              title="Telegram: @Ebenaab"
+            >
+              <FaTelegram className="w-4 h-4" />
+            </a>
+
+            <a
+              href={personal.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-blue-400 border border-slate-800 transition-colors"
+              aria-label="LinkedIn Profile"
+              title="LinkedIn Profile"
+            >
+              <FaLinkedin className="w-4 h-4" />
+            </a>
+
             <a
               href={personal.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white border border-white/10 transition-colors"
-              aria-label="GitHub"
+              className="p-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 transition-colors"
+              aria-label="GitHub Profile"
+              title="GitHub"
             >
-              <Github className="w-4 h-4" />
+              <FaGithub className="w-4 h-4" />
+            </a>
+
+            <a
+              href={personal.twitter}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 transition-colors"
+              aria-label="Twitter / X (@eliab7777)"
+              title="Twitter / X: @eliab7777"
+            >
+              <FaXTwitter className="w-4 h-4" />
+            </a>
+
+            <a
+              href={personal.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-pink-400 border border-slate-800 transition-colors"
+              aria-label="Instagram (@eliab451)"
+              title="Instagram: @eliab451"
+            >
+              <FaInstagram className="w-4 h-4" />
             </a>
 
             <a
               href={`mailto:${personal.email}`}
-              className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white border border-white/10 transition-colors"
+              className="p-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 transition-colors"
               aria-label="Email"
+              title="Email"
             >
               <Mail className="w-4 h-4" />
             </a>
 
             <a
               href={`tel:${personal.phone}`}
-              className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white border border-white/10 transition-colors"
+              className="p-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 transition-colors"
               aria-label="Phone"
+              title="Phone"
             >
               <Phone className="w-4 h-4" />
             </a>
 
             <a
               href="#"
-              className="p-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/20 transition-colors"
+              className="p-2.5 rounded-lg bg-blue-600/10 hover:bg-blue-600/20 text-blue-400 border border-blue-500/20 transition-colors ml-1"
               aria-label="Back to top"
+              title="Back to top"
             >
               <ArrowUp className="w-4 h-4" />
             </a>
@@ -77,11 +126,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-8 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-mono">
-          <p>© {currentYear} {personal.name}. All rights reserved.</p>
-          <p className="flex items-center gap-1.5">
-            <span>Crafted with Next.js, Tailwind CSS & shadcn/ui</span>
-          </p>
+        <div className="mt-8 pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 font-mono">
+          <p>© {new Date().getFullYear()} {personal.name}. All rights reserved.</p>
+          <p>Next.js • TypeScript • Tailwind CSS</p>
         </div>
       </div>
     </footer>

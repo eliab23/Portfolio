@@ -5,7 +5,7 @@ import {
   FolderGit2,
   Code2,
 } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa6";
 
 export default function Projects() {
   const { projects } = portfolioData;

@@ -30,7 +30,7 @@ export default function Footer() {
           <div className="md:col-span-3">
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-slate-400">
               <a href="#about" className="hover:text-blue-400 transition-colors">About</a>
-              <a href="#roadmap" className="hover:text-blue-400 transition-colors">Roadmap</a>
+            
               <a href="#skills" className="hover:text-blue-400 transition-colors">Skills</a>
               <a href="#projects" className="hover:text-blue-400 transition-colors">Projects</a>
               <a href="#education" className="hover:text-blue-400 transition-colors">Education</a>

@@ -8,7 +8,7 @@ import {
   ChevronRight,
   Mail,
   Code2,
-  FileText,
+
 } from "lucide-react";
 import { FaGithub, FaTelegram, FaInstagram, FaXTwitter, FaLinkedin } from "react-icons/fa6";
 
@@ -74,14 +74,6 @@ export default function Hero() {
               >
                 <span>View Projects</span>
                 <ChevronRight className="w-4 h-4" />
-              </a>
-
-              <a
-                href="/resume"
-                className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white font-medium text-sm border border-slate-800 hover:border-blue-500/40 transition-all"
-              >
-                <FileText className="w-4 h-4 text-blue-400" />
-                <span>View CV / Resume</span>
               </a>
 
               <a

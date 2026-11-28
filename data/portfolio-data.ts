@@ -178,24 +178,6 @@ export const portfolioData = {
 
   projects: [
     {
-      id: "movie-app",
-      title: "Movie Discovery Web App",
-      subtitle: "Interactive Cinema Guide & Media Explorer",
-      description:
-        "A responsive movie discovery and exploration web application built with Next.js and TypeScript. Features categorized genres, trending media feeds, instant search, and detailed modal views.",
-      category: "Frontend",
-      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "REST API", "Vercel"],
-      features: [
-        "Dynamic feed showcasing trending and top-rated titles",
-        "Instant title search and category-based filtering",
-        "Responsive media cards and detailed movie overviews",
-        "Deployed live on Vercel with optimized rendering",
-      ],
-      githubUrl: "https://github.com/eliab23/Movie-App",
-      demoUrl: "https://movie-app-phi-dun.vercel.app",
-      featured: true,
-    },
-    {
       id: "book-site",
       title: "Book Site & Reading Platform",
       subtitle: "Christian Literature Catalog & Digital Library",
@@ -264,40 +246,6 @@ export const portfolioData = {
       ],
       githubUrl: "https://github.com/eliab23/SpamClassifierAI",
       featured: true,
-    },
-    {
-      id: "todo-list",
-      title: "Productivity Task Manager",
-      subtitle: "Minimalist Task Management App",
-      description:
-        "A clean, responsive task management tool designed for personal workflow organization with real-time state tracking and intuitive controls.",
-      category: "Frontend",
-      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
-      features: [
-        "Fast task creation, status toggling, and priority filtering",
-        "Responsive, distraction-free interface",
-        "Deployed live on Vercel",
-      ],
-      githubUrl: "https://github.com/eliab23/todo-list",
-      demoUrl: "https://todo-list-five-xi-80.vercel.app",
-      featured: false,
-    },
-    {
-      id: "profile-app",
-      title: "Profile Dashboard Showcase",
-      subtitle: "Responsive Profile & Metrics Component Suite",
-      description:
-        "A component showcase application displaying responsive user profile cards, personal metrics, and contact action triggers.",
-      category: "Frontend",
-      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
-      features: [
-        "Modular profile card design with adaptive layouts",
-        "Clean metric summaries and interactive links",
-        "Live deployment on Vercel",
-      ],
-      githubUrl: "https://github.com/eliab23/profile-app",
-      demoUrl: "https://profile-app-sigma-five.vercel.app",
-      featured: false,
     },
   ] as Project[],
 

@@ -2,48 +2,50 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Gezehagn Lema | Software Engineering Student & Full-Stack Developer",
+  metadataBase: new URL("https://github.com/eliab23"),
+  title: {
+    default: "Gezehagn Lema | Software Engineering Student & Developer",
+    template: "%s | Gezehagn Lema",
+  },
   description:
-    "Portfolio of Gezehagn Lema (eliab23) — 4th-Year Software Engineering student at Wolkite University specializing in Next.js, React, TypeScript, and Python.",
+    "Portfolio of Gezehagn Lema, a Software Engineering student building practical web applications and exploring intelligent technologies.",
   authors: [{ name: "Gezehagn Lema", url: "https://github.com/eliab23" }],
+  creator: "Gezehagn Lema",
   keywords: [
     "Gezehagn Lema",
-    "eliab23",
     "Software Engineering",
-    "Full-Stack Developer",
+    "Web Development",
     "Next.js",
     "React",
     "TypeScript",
-    "Tailwind CSS",
     "Python",
-    "Ethiopia Developer",
+    "Ethiopia",
   ],
+  openGraph: {
+    type: "website",
+    title: "Gezehagn Lema | Software Engineering Student & Developer",
+    description:
+      "A collection of projects, skills, and learning experiences in software engineering and web development.",
+    siteName: "Gezehagn Lema Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Gezehagn Lema | Software Engineering Student & Developer",
+    description: "Building practical software and learning through projects.",
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
-    >
-      <body className="min-h-screen bg-[#0b0f19] text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white">
-        {children}
-      </body>
+    <html lang="en" className={geistSans.variable + " " + geistMono.variable}>
+      <body className="min-h-screen antialiased">{children}</body>
     </html>
   );
 }

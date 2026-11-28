@@ -1,4 +1,5 @@
-import { ArrowUpRight, ExternalLink, Github, Layers3 } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Layers3 } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 import { portfolioData } from "@/data/portfolio-data";
 
 export default function Projects() {
@@ -39,7 +40,7 @@ export default function Projects() {
                   {project.technologies.map((technology) => <span key={technology} className="rounded-md border border-white/[0.07] bg-white/[0.025] px-2.5 py-1.5 text-[10px] font-medium text-slate-400">{technology}</span>)}
                 </div>
                 <div className="mt-6 flex items-center gap-3 border-t border-white/[0.07] pt-4">
-                  <a href={project.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-blue-400/30 hover:bg-white/[0.04]"><Github size={14} /> Source code <ExternalLink size={12} className="text-slate-500" /></a>
+                  <a href={project.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-blue-400/30 hover:bg-white/[0.04]"><FaGithub size={14} /> Source code <ExternalLink size={12} className="text-slate-500" /></a>
                   {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-2 py-2 text-xs font-semibold text-blue-300 transition hover:text-blue-200">Live preview <ArrowUpRight size={14} /></a>}
                 </div>
               </div>

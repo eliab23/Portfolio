@@ -40,10 +40,10 @@ export const portfolioData = {
     name: "Gezehagn Lema",
     preferredName: "Gezehagn",
     handle: "eliab23",
-    title: "4th-Year Software Engineering Student & Full-Stack Developer",
-    shortTitle: "Full-Stack Developer",
+    title: "Software Engineering Student & Developer",
+    shortTitle: "Software Developer",
     tagline:
-      "4th-year Software Engineering student building responsive, high-performance web applications with Next.js, TypeScript, React, and Python.",
+      "Software Engineering student building practical web applications, exploring intelligent technologies, and learning through hands-on projects.",
     location: "Addis Ababa, Ethiopia",
     institution: "Wolkite University",
     timezone: "UTC+3 (EAT)",
@@ -97,9 +97,9 @@ export const portfolioData = {
       isAvailable: true,
     },
     bio: [
-      "I am a 4th-year Software Engineering student at Wolkite University in Ethiopia, passionate about building modern, scalable, and accessible software.",
-      "My core focus is full-stack web development with the modern TypeScript and React ecosystem—specifically Next.js App Router, Tailwind CSS, and shadcn/ui—paired with Python, REST APIs, and relational databases like PostgreSQL and Prisma.",
-      "I follow a disciplined, continuous learning new things.",
+      "I am a Software Engineering student at Wolkite University in Ethiopia, interested in building useful, accessible software and understanding how technology can solve everyday problems.",
+      "I have been learning and building with JavaScript, React, Next.js, Tailwind CSS, and shadcn/ui. I also explore Python, REST APIs, and relational databases through coursework and personal projects.",
+      "I value steady improvement, practical problem-solving, and learning by building projects.",
     ],
     stats: [
       { label: "Academic Standing", value: "4th Year", subtext: "Wolkite University" },
@@ -244,7 +244,7 @@ export const portfolioData = {
         "Admin panel for reviewing, approving, and closing item claim requests",
         "Responsive mobile-first layout for access across campus devices",
       ],
-      githubUrl: "https://github.com/eliab23/lostAndFoundManagementSystem",
+      githubUrl: "https://github.com/eliab23/lost_and_found_management1",
       featured: true,
     },
     {
@@ -262,7 +262,7 @@ export const portfolioData = {
         "Evaluation metrics including accuracy, precision, recall, and F1-score",
         "Predict function for classifying new email or message input in real time",
       ],
-      githubUrl: "https://github.com/eliab23/spam-classifier",
+      githubUrl: "https://github.com/eliab23/SpamClassifierAI",
       featured: true,
     },
     {

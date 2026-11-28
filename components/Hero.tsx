@@ -1,5 +1,5 @@
-import { ArrowDown, ArrowUpRight, Code2, Linkedin, Mail, MapPin } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { ArrowDown, ArrowUpRight, Code2, Mail, MapPin } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { portfolioData } from "@/data/portfolio-data";
 
 export default function Hero() {
@@ -45,7 +45,7 @@ export default function Hero() {
             <div className="mt-8 flex items-center gap-3">
               <span className="mr-1 text-xs uppercase tracking-[.16em] text-slate-600">Find me</span>
               <a aria-label="GitHub" href={personal.github} target="_blank" rel="noreferrer" className="grid size-10 place-items-center rounded-xl border border-white/10 text-slate-400 transition hover:border-blue-400/40 hover:text-white"><FaGithub size={17} /></a>
-              <a aria-label="LinkedIn" href={personal.linkedin} target="_blank" rel="noreferrer" className="grid size-10 place-items-center rounded-xl border border-white/10 text-slate-400 transition hover:border-blue-400/40 hover:text-white"><Linkedin size={17} /></a>
+              <a aria-label="LinkedIn" href={personal.linkedin} target="_blank" rel="noreferrer" className="grid size-10 place-items-center rounded-xl border border-white/10 text-slate-400 transition hover:border-blue-400/40 hover:text-white"><FaLinkedin size={17} /></a>
               <a aria-label="Email" href={"mailto:" + personal.email} className="grid size-10 place-items-center rounded-xl border border-white/10 text-slate-400 transition hover:border-blue-400/40 hover:text-white"><Mail size={17} /></a>
             </div>
           </div>

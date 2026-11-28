@@ -6,7 +6,6 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://github.com/eliab23"),
   title: {
     default: "Gezehagn Lema | Software Engineering Student & Developer",
     template: "%s | Gezehagn Lema",

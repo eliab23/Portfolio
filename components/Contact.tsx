@@ -1,4 +1,5 @@
-import { ArrowUpRight, Github, Linkedin, Mail, Send } from "lucide-react";
+import { ArrowUpRight, Linkedin, Mail, Send } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 import { portfolioData } from "@/data/portfolio-data";
 
 export default function Contact() {
@@ -24,7 +25,7 @@ export default function Contact() {
                 <ArrowUpRight size={17} className="shrink-0 text-slate-500" />
               </a>
               <div className="mt-5 flex flex-wrap gap-3">
-                <a href={personal.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:border-blue-300/30 hover:text-white"><Github size={15} /> GitHub</a>
+                <a href={personal.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:border-blue-300/30 hover:text-white"><FaGithub size={15} /> GitHub</a>
                 <a href={personal.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:border-blue-300/30 hover:text-white"><Linkedin size={15} /> LinkedIn</a>
                 <a href={personal.telegram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:border-blue-300/30 hover:text-white"><Send size={14} /> Telegram</a>
               </div>

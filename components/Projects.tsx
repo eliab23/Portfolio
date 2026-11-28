@@ -1,209 +1,51 @@
+import { ArrowUpRight, ExternalLink, Github, Layers3 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio-data";
-import {
-  ExternalLink,
-  CheckCircle2,
-  FolderGit2,
-  Code2,
-} from "lucide-react";
-import { FaGithub } from "react-icons/fa6";
 
 export default function Projects() {
-  const { projects } = portfolioData;
+  const projects = portfolioData.projects;
 
   return (
-    <section id="projects" className="py-16 sm:py-20 md:py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono text-blue-400 uppercase tracking-wider">
-            <span>Portfolio Work</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
-            Featured Projects & Applications
-          </h2>
-          <p className="text-slate-400 text-sm sm:text-base">
-            Real applications built with Next.js, TypeScript, and modern backend services—all verified on GitHub.
-          </p>
+    <section id="projects" className="section-space">
+      <div className="site-container">
+        <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div><p className="section-kicker mb-4">Selected work</p><h2 className="section-heading">Things I&apos;ve <span className="text-gradient">been building.</span></h2><p className="section-description mt-5">A selection of applications and experiments that reflect what I&apos;m learning and the problems I enjoy exploring.</p></div>
+          <a href={portfolioData.personal.github} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-blue-300 transition hover:text-blue-200">All repositories <ArrowUpRight size={16} /></a>
         </div>
 
-        {/* Projects List */}
-        <div className="space-y-8 sm:space-y-10">
+        <div className="grid gap-5 lg:grid-cols-2">
           {projects.map((project, index) => (
-            <div
-              key={project.id}
-              className="p-6 sm:p-8 md:p-10 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-blue-500/30 backdrop-blur-xl shadow-xl transition-all duration-300 group"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
-                {/* Left Side: Project Details (7 cols) */}
-                <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-                  {/* Category & Index */}
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                      {project.category}
-                    </span>
-                    <span className="text-xs font-mono text-slate-500">
-                      #{index + 1}
-                    </span>
-                    {project.demoUrl && (
-                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono text-blue-400 bg-blue-500/5 border border-blue-500/20">
-                        <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-                        Live Demo
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Title & Subtitle */}
-                  <div className="space-y-1">
-                    <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white group-hover:text-blue-400 transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm font-medium text-slate-400 font-mono">
-                      {project.subtitle}
-                    </p>
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                    {project.description}
-                  </p>
-
-                  {/* Key Features */}
-                  <div className="space-y-2 pt-1">
-                    <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider font-mono">
-                      Key Highlights
-                    </h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-300">
-                      {project.features.map((feat, fIdx) => (
-                        <div key={fIdx} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0" />
-                          <span>{feat}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Tech Stack */}
-                  <div className="pt-1">
-                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                      {project.technologies.map((tech, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-800/80 border border-slate-700/60 text-slate-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Action Links */}
-                  <div className="pt-3 flex flex-wrap items-center gap-3">
-                    {project.demoUrl && (
-                      <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs sm:text-sm shadow-sm shadow-blue-600/20 transition-all hover:scale-[1.01]"
-                      >
-                        <span>Live Demo</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-medium text-xs sm:text-sm border border-slate-700 transition-all"
-                    >
-                      <FaGithub className="w-4 h-4" />
-                      <span>GitHub Repo</span>
-                    </a>
-                  </div>
+            <article key={project.id} className="group overflow-hidden rounded-2xl border border-white/[0.09] bg-gradient-to-br from-[#111d30] to-[#0b1423] transition duration-300 hover:-translate-y-1 hover:border-blue-400/30">
+              <div className="relative overflow-hidden border-b border-white/[0.07] bg-[#0a1220] px-5 pb-5 pt-4 sm:px-6">
+                <div className="mb-5 flex items-center justify-between">
+                  <div className="flex gap-1.5"><span className="size-2 rounded-full bg-rose-400/70" /><span className="size-2 rounded-full bg-amber-300/70" /><span className="size-2 rounded-full bg-emerald-400/70" /></div>
+                  <span className="font-mono text-[10px] tracking-widest text-slate-600">PROJECT / {String(index + 1).padStart(2, "0")}</span>
                 </div>
-
-                {/* Right Side: Code Preview Frame (5 cols) */}
-                <div className="lg:col-span-5">
-                  <div className="rounded-xl bg-slate-950 border border-slate-800 p-5 space-y-4">
-                    {/* Simulated Header */}
-                    <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                      <div className="flex items-center gap-1.5">
-                        <div className="w-2.5 h-2.5 rounded-full bg-slate-700" />
-                        <div className="w-2.5 h-2.5 rounded-full bg-slate-700" />
-                        <div className="w-2.5 h-2.5 rounded-full bg-slate-700" />
-                      </div>
-                      <div className="text-[11px] font-mono text-slate-400 truncate max-w-[200px]">
-                        github.com/eliab23/{project.id}
-                      </div>
-                    </div>
-
-                    {/* Card Body */}
-                    <div className="p-5 rounded-lg bg-slate-900/40 border border-slate-800/60 space-y-3 text-center">
-                      <div className="w-12 h-12 mx-auto rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center">
-                        <Code2 className="w-6 h-6 text-blue-400" />
-                      </div>
-                      <div className="space-y-0.5">
-                        <h4 className="text-white font-semibold text-sm">
-                          {project.title}
-                        </h4>
-                        <p className="text-[11px] text-slate-400 font-mono">
-                          Category: {project.category}
-                        </p>
-                      </div>
-
-                      {/* Mini Metadata Grid */}
-                      <div className="grid grid-cols-2 gap-2 pt-2 text-left text-xs">
-                        <div className="p-2 rounded bg-slate-950 border border-slate-800">
-                          <span className="text-[10px] text-slate-500 font-mono block">Primary</span>
-                          <span className="text-slate-200 font-mono truncate block font-medium">
-                            {project.technologies[0]}
-                          </span>
-                        </div>
-                        <div className="p-2 rounded bg-slate-950 border border-slate-800">
-                          <span className="text-[10px] text-slate-500 font-mono block">Framework</span>
-                          <span className="text-slate-200 font-mono truncate block font-medium">
-                            {project.technologies[1] || "Tailwind"}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Git Clone Snippet */}
-                    <div className="p-2.5 rounded bg-slate-950 font-mono text-xs text-slate-400 border border-slate-800/80 flex items-center justify-between">
-                      <span className="text-blue-400 truncate">
-                        $ git clone {project.githubUrl}
-                      </span>
-                    </div>
-                  </div>
+                <div className="flex min-h-28 items-center justify-center rounded-xl border border-white/[0.06] bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,.13),transparent_68%)]">
+                  <div className="grid size-14 place-items-center rounded-2xl border border-blue-300/20 bg-blue-400/10 text-blue-200 shadow-xl shadow-blue-950/30 transition duration-300 group-hover:scale-110"><Layers3 size={25} /></div>
                 </div>
-
+                <span className="absolute bottom-8 right-8 rounded-md border border-white/10 bg-[#0b1423]/90 px-2.5 py-1 font-mono text-[10px] text-slate-400">{project.category}</span>
               </div>
-            </div>
+
+              <div className="p-5 sm:p-6">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div><h3 className="text-xl font-semibold tracking-tight text-white transition group-hover:text-blue-200">{project.title}</h3><p className="mt-1 text-xs font-medium text-blue-300/80">{project.subtitle}</p></div>
+                  {project.featured && <span className="rounded-full border border-emerald-400/20 bg-emerald-400/[0.07] px-2.5 py-1 text-[10px] font-medium text-emerald-300">Featured</span>}
+                </div>
+                <p className="mt-4 text-sm leading-7 text-slate-400">{project.description}</p>
+                <ul className="mt-4 space-y-2">
+                  {project.features.slice(0, 3).map((feature) => <li key={feature} className="flex gap-2 text-xs leading-5 text-slate-500"><span className="mt-1.5 size-1 shrink-0 rounded-full bg-blue-400" />{feature}</li>)}
+                </ul>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {project.technologies.map((technology) => <span key={technology} className="rounded-md border border-white/[0.07] bg-white/[0.025] px-2.5 py-1.5 text-[10px] font-medium text-slate-400">{technology}</span>)}
+                </div>
+                <div className="mt-6 flex items-center gap-3 border-t border-white/[0.07] pt-4">
+                  <a href={project.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-blue-400/30 hover:bg-white/[0.04]"><Github size={14} /> Source code <ExternalLink size={12} className="text-slate-500" /></a>
+                  {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-2 py-2 text-xs font-semibold text-blue-300 transition hover:text-blue-200">Live preview <ArrowUpRight size={14} /></a>}
+                </div>
+              </div>
+            </article>
           ))}
         </div>
-
-        {/* GitHub Direct Link Banner */}
-        <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-slate-800 text-center space-y-3">
-          <h3 className="text-lg sm:text-xl font-bold text-white">
-            Explore All Repositories on GitHub
-          </h3>
-          <p className="text-slate-400 text-xs sm:text-sm max-w-lg mx-auto">
-            Review commit history, source code architecture, and additional web prototypes directly on GitHub.
-          </p>
-          <a
-            href={portfolioData.personal.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs sm:text-sm transition-colors shadow-sm"
-          >
-            <FaGithub className="w-4 h-4" />
-            <span>github.com/eliab23</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        </div>
-
       </div>
     </section>
   );

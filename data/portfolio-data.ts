@@ -80,9 +80,9 @@ export const portfolioData = {
       id: "lost-and-found-system",
       title: "Lost & Found Portal",
       description:
-        "Full-stack asset recovery portal for reporting, searching, and claiming lost items with status tracking and admin verification.",
-      category: "Full-Stack",
-      technologies: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS"],
+        "CLI based asset recovery portal for reporting, searching, and claiming lost items with status tracking and admin verification.",
+      category: "Backend",
+      technologies: ["Java"],
       githubUrl: "https://github.com/eliab23/lostAndFoundManagementSystem",
       screenshotUrl: "/screenshots/lost-and-found-system.png",
       featured: true,

@@ -13,21 +13,23 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gezehagn Lema | Software Engineering Student & Full-Stack Developer",
+  title: "Gezehagn Lema",
+  icons: {
+    icon: [{ url: "/favicon-rounded.png", type: "image/png" }],
+  },
   description:
-    "Portfolio of Gezehagn Lema (eliab23) — 4th-Year Software Engineering student at Wolkite University specializing in Next.js, React, TypeScript, and Python.",
+    "Gezehagn Lema  Full-Stack Software Engineer building reliable web applications with Next.js, TypeScript, React, and Python.",
   authors: [{ name: "Gezehagn Lema", url: "https://github.com/eliab23" }],
   keywords: [
     "Gezehagn Lema",
     "eliab23",
-    "Software Engineering",
+    "Software Engineer",
     "Full-Stack Developer",
     "Next.js",
     "React",
     "TypeScript",
-    "Tailwind CSS",
     "Python",
-    "Ethiopia Developer",
+    "PostgreSQL",
   ],
 };
 
@@ -41,7 +43,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#0b0f19] text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white">
+      <body className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0b0f19] dark:text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white">
         {children}
       </body>
     </html>

@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Printer, ExternalLink, Download } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { ArrowLeft, Printer, ExternalLink } from "lucide-react";
 
 export default function ResumePage() {
   const handlePrint = () => {
@@ -52,16 +51,16 @@ export default function ResumePage() {
                 Gezehagn Lema
               </h1>
               <p className="text-sm font-semibold text-blue-600 mt-0.5">
-                Software Engineering Student • Full-Stack Web Developer
+                Software Engineer
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-y-1.5 gap-x-3 text-xs text-slate-600 mt-3 font-normal">
-            <span>Addis Ababa, Ethiopia</span>
+            <span>Wolkite University, Ethiopia</span>
             <span className="text-slate-300">•</span>
-            <a href="tel:+251925508463" className="hover:text-blue-600 hover:underline">
-              +251 925 508 463
+            <a href="tel:0925508463" className="hover:text-blue-600 hover:underline">
+              0925508463
             </a>
             <span className="text-slate-300">•</span>
             <a href="mailto:gezahagnlema4@gmail.com" className="hover:text-blue-600 hover:underline">
@@ -72,12 +71,8 @@ export default function ResumePage() {
               github.com/eliab23
             </a>
             <span className="text-slate-300">•</span>
-            <a href="https://www.linkedin.com/in/gezehagn-lema-b78784444" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 hover:underline">
+            <a href="https://linkedin.com/in/gezehagn-lema" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 hover:underline">
               linkedin.com/in/gezehagn-lema
-            </a>
-            <span className="text-slate-300">•</span>
-            <a href="https://github.com/eliab23/Portfolio" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 hover:underline">
-              Portfolio
             </a>
           </div>
         </header>
@@ -88,7 +83,7 @@ export default function ResumePage() {
             Professional Summary
           </h2>
           <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed text-justify">
-            4th-Year Software Engineering student at <strong>Wolkite University</strong> with strong technical grounding in full-stack web engineering, algorithms, and systems design. Practical experience architecting and shipping responsive web applications utilizing <strong>Next.js (App Router), React, TypeScript, and Python</strong>, with persistent relational data schemas (PostgreSQL, Prisma) and REST APIs. Dedicated to writing clean, maintainable code, adhering to modern UI/UX design systems, and following disciplined engineering practices. Seeking a <strong>Software Engineering Internship</strong> to contribute immediately and scale with a forward-thinking engineering team.
+            Fourth-year Software Engineering student at <strong>Wolkite University</strong> with practical experience building academic and personal software projects. Interested in frontend and full-stack web development, with experience using JavaScript, TypeScript, React, Next.js, Tailwind CSS, and Python. Passionate about problem-solving, learning new technologies, and developing useful digital solutions. Seeking a software development internship to contribute to real-world projects and grow as an engineer.
           </p>
         </section>
 
@@ -99,24 +94,24 @@ export default function ResumePage() {
           </h2>
           <div className="space-y-1.5 text-xs sm:text-[13px]">
             <div className="flex flex-col sm:flex-row sm:items-baseline">
-              <span className="font-semibold text-slate-900 sm:w-44 shrink-0">Programming Languages:</span>
-              <span className="text-slate-700">TypeScript, JavaScript (ES6+), Python, SQL, HTML5, CSS3, Java</span>
+              <span className="font-semibold text-slate-900 sm:w-44 shrink-0">Programming:</span>
+              <span className="text-slate-700">JavaScript / TypeScript, Python</span>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-baseline">
-              <span className="font-semibold text-slate-900 sm:w-44 shrink-0">Frontend Engineering:</span>
-              <span className="text-slate-700">Next.js (App Router, Server Components), React, Tailwind CSS, shadcn/ui, Responsive Design, State Management</span>
+              <span className="font-semibold text-slate-900 sm:w-44 shrink-0">Frontend:</span>
+              <span className="text-slate-700">React.js / Next.js, Tailwind CSS / shadcn/ui</span>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-baseline">
-              <span className="font-semibold text-slate-900 sm:w-44 shrink-0">Backend & Databases:</span>
-              <span className="text-slate-700">PostgreSQL, Prisma ORM, RESTful API Design, Next.js Server Actions, Node.js, Relational Schema Modeling</span>
+              <span className="font-semibold text-slate-900 sm:w-44 shrink-0">Backend:</span>
+              <span className="text-slate-700">Node.js fundamentals, REST API concepts</span>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-baseline">
-              <span className="font-semibold text-slate-900 sm:w-44 shrink-0">Tools & Workflows:</span>
-              <span className="text-slate-700">Git, GitHub, Vercel, VS Code, npm, Agile / Scrum Sprints, Code Reviews</span>
+              <span className="font-semibold text-slate-900 sm:w-44 shrink-0">Database:</span>
+              <span className="text-slate-700">PostgreSQL / Prisma, MySQL</span>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-baseline">
-              <span className="font-semibold text-slate-900 sm:w-44 shrink-0">Core Concepts:</span>
-              <span className="text-slate-700">Software Architecture, Design Patterns, Data Structures & Algorithms, Asynchronous Programming, Clean Code</span>
+              <span className="font-semibold text-slate-900 sm:w-44 shrink-0">Tools:</span>
+              <span className="text-slate-700">Git / GitHub, VS Code</span>
             </div>
           </div>
         </section>
@@ -128,89 +123,75 @@ export default function ResumePage() {
           </h2>
 
           <div className="space-y-4">
-            {/* Book Site */}
+            {/* Christian Book Platform */}
             <div>
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
                 <div className="flex flex-wrap items-baseline gap-2">
-                  <span className="font-bold text-sm text-slate-900">Book Site & Digital Library Platform</span>
+                  <span className="font-bold text-sm text-slate-900">Christian Book Platform</span>
                   <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-medium">
-                    Next.js • TypeScript • PostgreSQL • Tailwind • Vercel
+                    Next.js • React • Tailwind CSS • Prisma • PostgreSQL
                   </span>
                   <span className="text-xs text-blue-600 font-medium">
                     [<a href="https://book-site-beta-eight.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:underline">Demo</a>]
                     [<a href="https://github.com/eliab23/book_site" target="_blank" rel="noopener noreferrer" className="hover:underline">Code</a>]
                   </span>
                 </div>
-                <span className="text-xs text-slate-500 font-medium shrink-0">2026</span>
               </div>
               <ul className="list-disc pl-5 text-xs sm:text-[12.5px] text-slate-700 space-y-1">
-                <li>Architected and deployed a full-stack digital literature catalog and reading platform with persistent PostgreSQL database storage.</li>
-                <li>Engineered fast real-time search, category classification, and author filtering using TypeScript and relational schema models.</li>
-                <li>Built a mobile-first responsive reading interface with accessible typography and optimal contrast ratios.</li>
-                <li>Integrated production deployment pipeline via Vercel with automated continuous delivery and optimized static generation.</li>
+                <li>Developed a web platform for discovering and accessing Christian books.</li>
+                <li>Worked on book management and database-backed application functionality.</li>
               </ul>
             </div>
 
-            {/* Movie Discovery */}
+            {/* Campus Lost-and-Found System */}
             <div>
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
                 <div className="flex flex-wrap items-baseline gap-2">
-                  <span className="font-bold text-sm text-slate-900">Movie Discovery Web Application</span>
-                  <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-medium">
-                    Next.js • TypeScript • Tailwind CSS • REST API • Vercel
-                  </span>
-                  <span className="text-xs text-blue-600 font-medium">
-                    [<a href="https://movie-app-phi-dun.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:underline">Demo</a>]
-                    [<a href="https://github.com/eliab23/Movie-App" target="_blank" rel="noopener noreferrer" className="hover:underline">Code</a>]
-                  </span>
-                </div>
-                <span className="text-xs text-slate-500 font-medium shrink-0">2026</span>
-              </div>
-              <ul className="list-disc pl-5 text-xs sm:text-[12.5px] text-slate-700 space-y-1">
-                <li>Developed an interactive media guide web application consuming third-party REST APIs for real-time trending titles and genres.</li>
-                <li>Structured modular, strictly typed React components to handle dynamic client-side filtering, searching, and pagination.</li>
-                <li>Designed modal overviews featuring trailer previews, casting details, and synopsis information with zero layout shift.</li>
-              </ul>
-            </div>
-
-            {/* Lost and Found */}
-            <div>
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
-                <div className="flex flex-wrap items-baseline gap-2">
-                  <span className="font-bold text-sm text-slate-900">Campus Lost & Found Management System</span>
-                  <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-medium">
-                    Next.js • TypeScript • Database Modeling • Tailwind CSS
-                  </span>
+                  <span className="font-bold text-sm text-slate-900">Campus Lost-and-Found System</span>
                   <span className="text-xs text-blue-600 font-medium">
                     [<a href="https://github.com/eliab23/lostAndFoundManagementSystem" target="_blank" rel="noopener noreferrer" className="hover:underline">Code</a>]
                   </span>
                 </div>
-                <span className="text-xs text-slate-500 font-medium shrink-0">2026</span>
               </div>
               <ul className="list-disc pl-5 text-xs sm:text-[12.5px] text-slate-700 space-y-1">
-                <li>Engineered a centralized campus platform allowing students and administration to submit, catalog, and reclaim lost personal items.</li>
-                <li>Designed normalized relational data models for item categorization, verification statuses, and secure claim tracking.</li>
-                <li>Implemented multi-step verification workflows to validate ownership and reduce unclaimed campus property friction.</li>
+                <li>Worked on a web application designed to help campus users report and find lost items.</li>
+                <li>Focused on practical application functionality and user-oriented features.</li>
               </ul>
             </div>
 
-            {/* Satori Cinema */}
+            {/* Email Spam Classifier */}
             <div>
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
                 <div className="flex flex-wrap items-baseline gap-2">
-                  <span className="font-bold text-sm text-slate-900">Satori Cinema Platform</span>
+                  <span className="font-bold text-sm text-slate-900">Email Spam Classifier</span>
                   <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-medium">
-                    Next.js • TypeScript • Tailwind CSS • React
+                    Python • Flask • Machine Learning
                   </span>
                   <span className="text-xs text-blue-600 font-medium">
-                    [<a href="https://github.com/eliab23/-Satori-Cinema-App" target="_blank" rel="noopener noreferrer" className="hover:underline">Code</a>]
+                    [<a href="https://github.com/eliab23/spam-classifier" target="_blank" rel="noopener noreferrer" className="hover:underline">Code</a>]
                   </span>
                 </div>
-                <span className="text-xs text-slate-500 font-medium shrink-0">2026</span>
               </div>
               <ul className="list-disc pl-5 text-xs sm:text-[12.5px] text-slate-700 space-y-1">
-                <li>Engineered a cinema-grade media streaming interface focusing on high-contrast visual hierarchy and component reusability.</li>
-                <li>Implemented Next.js App Router patterns to deliver seamless client-side page transitions and responsive media preview grids.</li>
+                <li>Built a Python-based machine-learning project for classifying email messages as spam or not spam.</li>
+              </ul>
+            </div>
+
+            {/* Personal Developer Portfolio */}
+            <div>
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
+                <div className="flex flex-wrap items-baseline gap-2">
+                  <span className="font-bold text-sm text-slate-900">Personal Developer Portfolio</span>
+                  <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-medium">
+                    Next.js • React • TypeScript • Tailwind CSS
+                  </span>
+                  <span className="text-xs text-blue-600 font-medium">
+                    [<a href="https://github.com/eliab23/Portfolio" target="_blank" rel="noopener noreferrer" className="hover:underline">Code</a>]
+                  </span>
+                </div>
+              </div>
+              <ul className="list-disc pl-5 text-xs sm:text-[12.5px] text-slate-700 space-y-1">
+                <li>Created a responsive portfolio to showcase software projects, technical skills, and professional information.</li>
               </ul>
             </div>
           </div>
@@ -227,25 +208,48 @@ export default function ResumePage() {
                 <span className="font-bold text-sm text-slate-900">Wolkite University</span>
                 <span className="text-xs sm:text-[13px] text-slate-700 font-medium"> — Bachelor of Science in Software Engineering</span>
               </div>
-              <span className="text-xs text-slate-500 font-medium shrink-0">2022 — Expected July 2026</span>
+              <span className="text-xs text-slate-500 font-medium shrink-0">2023 — Present</span>
             </div>
             <div className="text-xs text-slate-600 mt-1 leading-relaxed">
-              <strong>Academic Standing:</strong> 4th Year (Senior) • Location: Ethiopia<br />
-              <strong>Relevant Coursework:</strong> Software Architecture & Design Patterns, Relational Database Systems & SQL, Data Structures & Algorithm Analysis, Object-Oriented Programming (Java/Python), Web Systems & Distributed Computing, Software Testing & Quality Assurance, Agile Methodologies.
+              Fourth-year student
             </div>
           </div>
         </section>
 
-        {/* Technical Competencies & Leadership */}
+        {/* Languages */}
         <section>
           <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1 mb-2.5">
-            Technical Competencies & Leadership
+            Languages
           </h2>
           <ul className="list-disc pl-5 text-xs sm:text-[12.5px] text-slate-700 space-y-1">
-            <li><strong>Continuous Technical Roadmap:</strong> Consistently engaged in rigorous daily practice covering JavaScript engine internals, asynchronous programming patterns, and scalable React architectures.</li>
-            <li><strong>Agile Team Delivery:</strong> Collaborated on university software engineering team projects using Git branch workflows, pull request reviews, and iterative sprint deliveries.</li>
-            <li><strong>Fast Engineering Adaptation:</strong> Rapidly turns ideas and technical specifications into functional, well-structured, production-ready web software.</li>
+            <li>Amharic</li>
+            <li>English</li>
+            <li>Afaan Oromo</li>
           </ul>
+        </section>
+
+        {/* Strengths */}
+        <section className="mb-6">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1 mb-2.5">
+            Strengths
+          </h2>
+          <ul className="list-disc pl-5 text-xs sm:text-[12.5px] text-slate-700 space-y-1">
+            <li>Problem-solving and analytical thinking</li>
+            <li>Continuous learning and adaptability</li>
+            <li>Working with Git and GitHub</li>
+            <li>Debugging and improving application features</li>
+            <li>Willingness to collaborate and receive feedback</li>
+          </ul>
+        </section>
+
+        {/* Career Objective */}
+        <section>
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-1 mb-2.5">
+            Career Objective
+          </h2>
+          <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+            Seeking a software development internship where I can apply my technical knowledge, contribute to meaningful projects, learn from experienced developers, and gain practical professional experience.
+          </p>
         </section>
       </main>
     </div>

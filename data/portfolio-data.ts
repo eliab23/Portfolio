@@ -65,15 +65,14 @@ export const portfolioData = {
 
   projects: [
     {
-      id: "movie-app",
-      title: "Movie Discovery App",
+      id: "satori-cinema-app",
+      title: "Satori Cinema",
       description:
-        "Movie exploration web app with genre filtering, instant search, and detailed modal views powered by a REST API.",
+        "Cinema streaming interface built with Next.js App Router, high-contrast visual hierarchy, and responsive media grids.",
       category: "Frontend",
-      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "REST API"],
-      githubUrl: "https://github.com/eliab23/Movie-App",
-      demoUrl: "https://movie-app-phi-dun.vercel.app",
-      screenshotUrl: "/screenshots/movie-app.png",
+      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
+      githubUrl: "https://github.com/eliab23/-Satori-Cinema-App",
+      screenshotUrl: "/screenshots/satori-cinema-app.png",
       featured: true,
     },
     {
@@ -88,14 +87,15 @@ export const portfolioData = {
       featured: true,
     },
     {
-      id: "satori-cinema-app",
-      title: "Satori Cinema",
+      id: "book-site",
+      title: "Book Site & Digital Library",
       description:
-        "Cinema streaming interface built with Next.js App Router, high-contrast visual hierarchy, and responsive media grids.",
-      category: "Frontend",
-      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
-      githubUrl: "https://github.com/eliab23/-Satori-Cinema-App",
-      screenshotUrl: "/screenshots/satori-cinema-app.png",
+        "Full-stack digital library for discovering books, searching by category and author, and managing a personal collection.",
+      category: "Full-Stack",
+      technologies: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS", "Vercel"],
+      githubUrl: "https://github.com/eliab23/book_site",
+      demoUrl: "https://book-site-beta-eight.vercel.app",
+      screenshotUrl: "/screenshots/book-app.png",
       featured: true,
     },
     {
